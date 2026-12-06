@@ -1,0 +1,33 @@
+{
+  "name": "haluku",
+  "version": "0.1.0",
+  "private": true,
+  "description": "YouTube videolarına bilgi kontrolü soruları, yer imleri ve pop-up bilgi kartları ekleyen yerel editör",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pack:mcpb": "node scripts/build.mjs && node scripts/pack-mcpb.mjs",
+    "start": "node dist/server/server.mjs --http-only --open",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "node scripts/build.mjs && playwright test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.30.0",
+    "preact": "10.29.8",
+    "zod": "4.6.5"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "2.1.2",
+    "@playwright/test": "1.56.1",
+    "@types/node": "22.20.4",
+    "esbuild": "0.28.2",
+    "typescript": "6.0.2",
+    "vite": "8.4.1",
+    "vitest": "5.0.1"
+  }
+}

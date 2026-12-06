@@ -1,0 +1,57 @@
+{
+  "manifest_version": "0.3",
+  "name": "haluku",
+  "display_name": "haluku - Etkileşimli YouTube",
+  "version": "0.1.0",
+  "description": "YouTube videolarına soru, pop-up ve yer imi ekleyen yerel editör. Claude, video metninden soru önerebilir.",
+  "long_description": "haluku, bilgisayarınızda çalışan bir editördür. Kurulumdan sonra tarayıcıda http://localhost:5178 adresini açın: YouTube bağlantısı yapıştırın; bilgi kontrolü soruları, pop-up bilgi kartları ve yer imlerini videonun istediğiniz anına ekleyin. Claude'a \"haluku'daki projeme metne göre soru öner\" dediğinizde öneriler editöre düşer; siz onaylamadan projeye girmez. Projeler varsayılan olarak Belgeler\\haluku klasöründe düz JSON dosyaları olarak saklanır.",
+  "author": {
+    "name": "sonkale26"
+  },
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/server.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/server.mjs"],
+      "env": {
+        "HALUKU_DATA_DIR": "${user_config.data_dir}",
+        "HALUKU_PORT": "${user_config.port}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "projeleri_listele", "description": "haluku projelerini listeler" },
+    { "name": "proje_oku", "description": "Projenin video süresini, öğelerini, önerilerini ve öneri kurallarını getirir" },
+    { "name": "metin_oku", "description": "Projeye kaydedilmiş video metnini getirir" },
+    { "name": "metin_kaydet", "description": "Sohbete yapıştırılan video metnini projeye kaydeder" },
+    { "name": "oneri_ekle", "description": "Soru, pop-up ve yer imi önerilerini kullanıcının onayına ekler" },
+    { "name": "oneri_guncelle", "description": "Onay bekleyen bir öneriyi değiştirir" },
+    { "name": "oneri_sil", "description": "Onay bekleyen bir öneriyi (ya da hepsini) siler" }
+  ],
+  "user_config": {
+    "data_dir": {
+      "type": "directory",
+      "title": "Veri klasörü",
+      "description": "Projelerin kaydedileceği klasör. Boş bırakırsanız Belgeler\\haluku kullanılır.",
+      "required": false
+    },
+    "port": {
+      "type": "number",
+      "title": "Editör portu",
+      "description": "Editör tarayıcıda http://localhost:<port> adresinde açılır.",
+      "default": 5178,
+      "min": 1024,
+      "max": 65535,
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": ["win32", "darwin"],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "keywords": ["youtube", "egitim", "soru", "interaktif video", "e-ogrenme"]
+}
