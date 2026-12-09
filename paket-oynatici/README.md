@@ -1,18 +1,17 @@
-# Paket oynatıcısı (haluku 0.6.5, LMS düzeltmesiyle)
+# Paket oynatıcısı (haluku 0.6.6)
 
 Bu klasörde, haluku'nun dışa aktardığı paketlerdeki (LMS'e yüklenen `index.html`) oynatıcının en güncel hâli var:
 
-- haluku **0.6.5** oynatıcısı,
-- LMS iframe'i içinde oynat/duraklat ve ses sorununu gideren **H5P gibi açılış** düzeltmesi.
+**0.6.6** = haluku **0.6.5** oynatıcısı + LMS iframe'i içinde oynat/duraklat ve ses sorununu gideren **H5P gibi açılış** düzeltmesi.
 
-Bu dosyalar bir paketten çıkarıldı; haluku 0.6.5'in kaynak kodu değil. 0.6.5 kaynağı (editör, dışa aktarma, LMS bağlantısı) henüz bu depoda yok; iş bilgisayarında duruyor. Depodaki `src/` klasörü 0.1.0 sürümü.
+Bu dosyalar bir paketten çıkarıldı; kaynak kodu değil. 0.6.5 kaynağı (editör, dışa aktarma, LMS bağlantısı) henüz bu depoda yok; iş bilgisayarında duruyor. Depodaki `src/` klasörü 0.1.0 sürümü.
 
 | Dosya | İçerik |
 |---|---|
 | `oynatici.js` | Oynatıcı betiği (paketteki ikinci `<script>` bloğu) |
 | `oynatici.css` | Oynatıcı stilleri (paketteki `<style>` bloğu) |
 | `ornek.html` | Bu iki dosyayı kullanan örnek paket. Ders içeriği yok, YouTube'un örnek videosu kullanılır. |
-| `h5p-acilis-duzeltmesi.patch` | 0.6.5 paketine göre yapılan değişikliklerin tamamı. 0.6.5 kaynağına uygulanmalı. |
+| `h5p-acilis-duzeltmesi.patch` | 0.6.5'ten 0.6.6'ya yapılan değişikliklerin tamamı. 0.6.5 kaynağına uygulanmalı. |
 
 ## Sorun
 
@@ -47,6 +46,6 @@ Açılışta YouTube'un önceki oturumdan hatırladığı "sessiz" durumu da sı
 
 ## Kullanım
 
-- **0.6.5 kaynağına uygulama:** `h5p-acilis-duzeltmesi.patch` dosyasını iş bilgisayarındaki Claude oturumuna verip "oynatıcı kaynağına uygula" deyin. Ardından paketleri yeniden dışa aktarın.
+- **0.6.5 kaynağını 0.6.6 yapma:** `h5p-acilis-duzeltmesi.patch` dosyasını iş bilgisayarındaki Claude oturumuna verip "oynatıcı kaynağına uygula ve sürümü 0.6.6 yap" deyin. Sürüm numarası kaynakta da (ör. `package.json`) 0.6.6 olmalı ki dışa aktarılan paketler 0.6.6 yazsın. Ardından paketleri yeniden dışa aktarın.
 - **Var olan bir paketi elle düzeltme:** Paketteki `<style>` bloğunun içini `oynatici.css` ile, ikinci `<script>` bloğunun içini `oynatici.js` ile değiştirin. Proje verisini taşıyan ilk `<script>` bloğuna dokunmayın.
-- **Deneme:** `ornek.html` bir web adresinden açılmalıdır, çünkü `file://` ile YouTube çalışmaz. Depo kökünde `npx playwright test e2e/paket-oynatici.spec.ts` komutu, açılışı LMS iframe'inde ve yeni sekmede sahte bir YouTube ile sınar. Sahte oynatıcı en kötü durumu taklit eder: kendi düğmelerimizle başlatma engellidir. Bu test düzeltilmemiş 0.6.5 oynatıcısıyla başarısız olur.
+- **Deneme:** `ornek.html` bir web adresinden açılmalıdır, çünkü `file://` ile YouTube çalışmaz. Depo kökünde `npx playwright test e2e/paket-oynatici.spec.ts` komutu, açılışı LMS iframe'inde ve yeni sekmede sahte bir YouTube ile sınar. Sahte oynatıcı en kötü durumu taklit eder: kendi düğmelerimizle başlatma engellidir. Bu test 0.6.5 oynatıcısıyla başarısız olur, 0.6.6 ile geçer.

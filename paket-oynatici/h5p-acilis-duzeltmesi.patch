@@ -1,5 +1,14 @@
 --- a/paket index.html (haluku 0.6.5)
-+++ b/paket index.html (H5P gibi açılış)
++++ b/paket index.html (haluku 0.6.6)
+@@ -4,7 +4,7 @@
+     <meta charset="utf-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1" />
+     <meta name="referrer" content="strict-origin-when-cross-origin" />
+-    <meta name="generator" content="haluku 0.6.5" />
++    <meta name="generator" content="haluku 0.6.6" />
+     <title>…</title>
+     <style>
+ :root {
 @@ -233,10 +233,15 @@
  .unmute-button { display: none; position: absolute; left: 0.8rem; bottom: 0.8rem; z-index: 6; padding: 0.4rem 0.85rem; border: none; border-radius: 999px; background: rgba(15, 20, 30, 0.85); color: #fff; font-weight: 600; }
  .video-frame.is-muted-start.is-playing .unmute-button { display: inline-flex; }
@@ -24,7 +33,7 @@
      <script>window.HALUKU_PROJE = { /* proje verisi */ };</script>
      <script>
 -/* haluku oynatıcısı 0.6.5 (iç içe iframe & autoplay uyumluluk yaması) */
-+/* haluku oynatıcısı 0.6.5 (iç içe iframe & autoplay uyumluluk yaması; H5P gibi açılış: ilk oynatma YouTube düğmesiyle, yazılı uyarı yok) */
++/* haluku oynatıcısı 0.6.6 (iç içe iframe & autoplay uyumluluğu; H5P gibi açılış: ilk oynatma YouTube düğmesiyle, yazılı uyarı yok) */
  (() => {
    "use strict";
  

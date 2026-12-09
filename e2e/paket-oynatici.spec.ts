@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 
-// paket-oynatici/: LMS'e yüklenen paketlerdeki oynatıcı (haluku 0.6.5 + H5P gibi açılış).
+// paket-oynatici/: LMS'e yüklenen paketlerdeki oynatıcı (haluku 0.6.6: 0.6.5 + H5P gibi açılış).
 const fakeYouTube = readFileSync(new URL("./fake-youtube.js", import.meta.url), "utf8");
 const dir = new URL("../paket-oynatici/", import.meta.url);
 const TYPES: Record<string, string> = { html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", css: "text/css; charset=utf-8" };

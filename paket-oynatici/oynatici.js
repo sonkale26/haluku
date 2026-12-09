@@ -1,4 +1,4 @@
-/* haluku oynatıcısı 0.6.5 (iç içe iframe & autoplay uyumluluk yaması; H5P gibi açılış: ilk oynatma YouTube düğmesiyle, yazılı uyarı yok) */
+/* haluku oynatıcısı 0.6.6 (iç içe iframe & autoplay uyumluluğu; H5P gibi açılış: ilk oynatma YouTube düğmesiyle, yazılı uyarı yok) */
 (() => {
   "use strict";
 
