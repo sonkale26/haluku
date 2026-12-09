@@ -1,0 +1,203 @@
+--- a/paket index.html (haluku 0.6.5)
++++ b/paket index.html (H5P gibi açılış)
+@@ -233,10 +233,15 @@
+ .unmute-button { display: none; position: absolute; left: 0.8rem; bottom: 0.8rem; z-index: 6; padding: 0.4rem 0.85rem; border: none; border-radius: 999px; background: rgba(15, 20, 30, 0.85); color: #fff; font-weight: 600; }
+ .video-frame.is-muted-start.is-playing .unmute-button { display: inline-flex; }
+ .video-frame.has-overlay .unmute-button { display: none; }
+-.tap-hint { display: none; position: absolute; left: 50%; bottom: 0.8rem; z-index: 6; transform: translateX(-50%); margin: 0; padding: 0.45rem 0.95rem; border-radius: 999px; background: rgba(15, 20, 30, 0.88); color: #fff; font-size: 0.88rem; font-weight: 600; white-space: nowrap; pointer-events: none; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35); }
++/* Yazılı not yok: kullanıcı alttaki ▶'a basınca YouTube'un ortadaki oynat düğmesinin çevresinde halka belirir. */
++.tap-hint { display: none; position: absolute; left: 50%; top: 50%; z-index: 6; width: 92px; height: 68px; margin: -34px 0 0 -46px; border: 3px solid transparent; border-radius: 18px; pointer-events: none; }
+ .video-frame.needs-tap:not(.is-playing):not(.has-overlay) .tap-hint { display: block; }
+-.tap-hint.is-attention { animation: tap-hint-pulse 0.55s ease-in-out 2; }
+-@keyframes tap-hint-pulse { 50% { transform: translateX(-50%) scale(1.06); background: var(--accent); } }
++/* H5P gibi açılış: video ilk kez oynayana kadar yalnızca YouTube'un açılış ekranı görünür; bizim kontrollerimiz
++   ilk oynatmayla gelir. visibility kullanılır ki kontroller gelince sayfa kaymasın. */
++.stage.is-prestart .controls, .stage.is-prestart .transport, .stage.is-prestart .side-seek,
++.stage.is-prestart .menu-button, .stage.is-prestart .hotspots { visibility: hidden; }
++.tap-hint.is-attention { border-color: #fff; box-shadow: 0 0 0 4px rgba(36, 88, 214, 0.65), 0 0 24px rgba(0, 0, 0, 0.45); animation: tap-hint-pulse 0.7s ease-in-out 3; }
++@keyframes tap-hint-pulse { 50% { transform: scale(1.15); } }
+ 
+ .hotspots { position: absolute; top: 0.8rem; left: 0.8rem; z-index: 4; display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; max-width: calc(100% - 1.6rem); pointer-events: none; }
+ .hotspot { pointer-events: auto; position: relative; overflow: hidden; max-width: 100%; padding: 0.35rem 1rem 0.35rem 0.35rem; border: none; border-radius: 999px; background: rgba(255, 255, 255, 0.96); color: var(--text); font-weight: 600; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3); animation: hotspot-in 0.25s ease-out; }
+@@ -405,7 +410,7 @@
+     <noscript>Bu içerik için JavaScript gerekli.</noscript>
+     <script>window.HALUKU_PROJE = { /* proje verisi */ };</script>
+     <script>
+-/* haluku oynatıcısı 0.6.5 (iç içe iframe & autoplay uyumluluk yaması) */
++/* haluku oynatıcısı 0.6.5 (iç içe iframe & autoplay uyumluluk yaması; H5P gibi açılış: ilk oynatma YouTube düğmesiyle, yazılı uyarı yok) */
+ (() => {
+   "use strict";
+ 
+@@ -436,18 +441,14 @@
+       : "YouTube oynatıcı yapılandırma hatası (153): sayfa adres bilgisini göndermiyor. Sayfayı http://localhost adresinden açtığınızdan emin olun."
+   };
+ 
+-  // Üst iframe allow="autoplay" vermediyse cross-origin YouTube iframe'ine programatik sesli
+-  // oynatma/ses açma yetkisi aktarılamaz; ilk tıklamanın doğrudan YouTube üzerinden yapılması gerekir.
+-  function canDelegateAutoplay() {
+-    if (!IN_IFRAME) return true;
+-    try {
+-      const policy = document.featurePolicy || document.permissionsPolicy;
+-      if (policy && typeof policy.allowsFeature === "function") {
+-        return policy.allowsFeature("autoplay", "https://www.youtube.com");
+-      }
+-    } catch { /* tarayıcı desteklemiyor */ }
+-    return false;
+-  }
++  // H5P'deki gibi açılış: ilk oynatma her ortamda (LMS, iframe, yeni sekme, telefon) YouTube'un kendi
++  // açılış ekranındaki ▶ düğmesiyle yapılır; bizim kontrollerimiz video ilk kez oynayınca görünür.
++  // Neden: Tarayıcı sesli oynatmaya ve sonradan sesi açmaya, kullanıcı YouTube çerçevesinin kendisiyle ya
++  // da izni ona devreden üst sayfalarla etkileşime girdiyse izin verir. Üst sayfaların izni devredip
++  // devretmediği (iframe'deki allow="autoplay", sunucunun Permissions-Policy başlığı) içeriden güvenilir
++  // biçimde anlaşılamıyor: izin devredilmeyen bir LMS'te kendi düğmemizle başlatılan video sessiz başlar,
++  // ses açılınca da tarayıcı videoyu durdurur. YouTube çerçevesine bir kez tıklanınca izin o çerçevede
++  // kalıcı olur; sonrasında oynat/duraklat, ses ve sorudan sonra devam düğmeleri her ortamda çalışır.
+ 
+   // ---------- küçük yardımcılar ----------
+ 
+@@ -830,7 +831,7 @@
+     let playing = false;
+     let everPlayed = false;
+     let ended = false;
+-    let directTapRequired = !canDelegateAutoplay();
++    let directTapRequired = true;
+     let unmutePending = false;
+     let unmuteWatchTimer = 0;
+     let duration = Number(project.video.duration) || 0;
+@@ -875,7 +876,7 @@
+     const toast = h("div", { class: "video-toast", role: "status", hidden: true });
+     const unmuteButton = h("button", { type: "button", class: "unmute-button" }, "🔇 Sesi aç");
+     const overlayLayer = h("div", { class: "video-overlay", hidden: true });
+-    const tapHint = h("p", { class: "tap-hint" }, "▶ Sesli başlatmak için videonun ortasına tıklayın");
++    const tapHint = h("p", { class: "tap-hint" }, h("span", { class: "sr-only" }, "Videoyu başlatmak için videodaki oynat düğmesine basın."));
+     const seekFlash = h("div", { class: "seek-flash", "aria-hidden": "true" });
+     const frame = h("div", { class: `video-frame${ccOn || directTapRequired ? "" : " is-cropped"}${directTapRequired ? " needs-tap" : ""}` },
+       h("p", { class: "video-placeholder" }, "Video yükleniyor…"),
+@@ -946,7 +947,7 @@
+           h("button", { type: "button", class: "link", "aria-label": "Menüyü kapat", onClick: () => { setMenu(false); menuButton.focus(); } }, "✕")),
+         sections.map((section) => section.element),
+         sections.length ? null : h("p", { class: "muted contents-empty" }, "Sorular ve bilgi kartları, video oynarken videonun üzerinde düğme olarak görünecek.")));
+-    const stage = h("div", { class: "stage" }, h("div", { class: "stage-main" }, videoArea, errorBox, controls, transport, panel));
++    const stage = h("div", { class: "stage is-prestart" }, h("div", { class: "stage-main" }, videoArea, errorBox, controls, transport, panel));
+     if (sections.length) toggleSection(sections[0].key);
+     const onStageResize = () => { updateSeekLayout(); layoutOptions(); };
+     if (typeof ResizeObserver === "function") new ResizeObserver(onStageResize).observe(stage);
+@@ -1153,11 +1154,11 @@
+       refreshPlayState();
+     }
+ 
+-    function highlightTapHint(message) {
++    // Yazılı bildirim göstermez; YouTube'un oynat düğmesinin çevresindeki halkayı canlandırır.
++    function highlightTapHint() {
+       tapHint.classList.remove("is-attention");
+       void tapHint.offsetWidth;
+       tapHint.classList.add("is-attention");
+-      if (message) toastMessage(message);
+     }
+ 
+     function onState(state) {
+@@ -1172,6 +1173,7 @@
+           seekOnStart = null;
+         }
+         everPlayed = true;
++        stage.classList.remove("is-prestart");
+         ended = false;
+         clearTimeout(tapTimer);
+         if (directTapRequired) setNeedsTap(false);
+@@ -1186,7 +1188,7 @@
+         clearTimeout(unmuteWatchTimer);
+         unmutePending = false;
+         setNeedsTap(true);
+-        highlightTapHint("Tarayıcı ses izni istedi. Devam etmek için videonun ortasına tıklayın.");
++        highlightTapHint();
+       }
+       if (state === YT_STATE.ENDED) showEnd();
+       if (wasPlaying && state === YT_STATE.PAUSED) saveProgress();
+@@ -1251,7 +1253,7 @@
+       }
+       if (playing) { player.pause(); return; }
+       if (directTapRequired) {
+-        highlightTapHint("Sesli başlatmak için lütfen videonun ortasındaki oynat (▶) simgesine tıklayın.");
++        highlightTapHint();
+         return;
+       }
+       if (ended || (duration && current >= duration - END_GUARD_SECONDS - 0.1)) {
+@@ -1276,17 +1278,10 @@
+       clearTimeout(tapTimer);
+       tapTimer = setTimeout(() => {
+         if (everPlayed || overlay) return;
+-        if (IN_IFRAME) {
+-          setNeedsTap(true);
+-          highlightTapHint("Tarayıcı otomatik oynatmayı engelledi. Başlatmak için videonun ortasına tıklayın.");
+-          return;
+-        }
+-        setMuted(true);
+-        player.play();
+-        frame.classList.add("is-muted-start");
+-        tapTimer = setTimeout(() => {
+-          if (!everPlayed && !overlay) setNeedsTap(true);
+-        }, 2500);
++        // Tarayıcı oynatmayı başlatmadı (ör. telefon). Videoyu sessiz başlatıp "Sesi aç" notu göstermek
++        // yerine YouTube'un kendi oynat düğmesine geçilir: o düğmeyle video her zaman sesli başlar.
++        setNeedsTap(true);
++        highlightTapHint();
+       }, 1800);
+     }
+ 
+@@ -1305,7 +1300,7 @@
+         current = t;
+         seekOnStart = t;
+         renderTime();
+-        highlightTapHint(`Video ${clock(t)} noktasından başlamaya hazır; ortadaki oynat simgesine tıklayın.`);
++        highlightTapHint();
+         return;
+       }
+       seekPlayer(t);
+@@ -1400,8 +1395,9 @@
+       if (muted) {
+         player.mute();
+       } else {
+-        // İlk yüklemede etkileşim olmadan unMute() çağırmak tarayıcı ses politikasını tetikleyebilir.
+-        if (!initial) player.unMute();
++        // Video oynamıyorken sesi açmak tarayıcı kuralına takılmaz. Açılışta da çağrılır: YouTube önceki
++        // oturumdan "sessiz" durumunu hatırlıyorsa video sessiz başlamasın.
++        if (!initial || !playing) player.unMute();
+         player.setVolume(volume);
+       }
+       renderVolume();
+@@ -1617,7 +1613,7 @@
+         renderMarkers();
+         saveProgress();
+         if (resume) {
+-          if (directTapRequired) highlightTapHint("Devam etmek için videonun ortasına tıklayın.");
++          if (directTapRequired) highlightTapHint();
+           else player?.play();
+         }
+       };
+@@ -1634,7 +1630,7 @@
+         current = question.retryFrom;
+         seekOnStart = question.retryFrom;
+         renderTime();
+-        highlightTapHint("İlgili kısmı izlemek için videonun ortasına tıklayın.");
++        highlightTapHint();
+         return;
+       }
+       seekPlayer(question.retryFrom);
+@@ -1769,7 +1765,7 @@
+           current = at;
+           seekOnStart = at;
+           renderTime();
+-          highlightTapHint(`${clock(at)} noktasından başlatmak için videonun ortasına tıklayın.`);
++          highlightTapHint();
+           return;
+         }
+         seekPlayer(at);
+@@ -1782,7 +1778,7 @@
+           current = 0;
+           seekOnStart = 0;
+           renderTime();
+-          highlightTapHint("Baştan başlatmak için videonun ortasına tıklayın.");
++          highlightTapHint();
+           return;
+         }
+         seekPlayer(0);

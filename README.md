@@ -12,7 +12,9 @@ Yol haritası için: **[docs/ROADMAP.md](docs/ROADMAP.md)**
 
 ## Durum
 
-Sürüm 0.1.0 (Faz 0, "yürüyen iskelet"). Uçtan uca çalışan ilk sürüm; iş bilgisayarında `http://localhost:5178` adresinde çalışıyor.
+Bu depodaki kaynak kod sürüm 0.1.0 (Faz 0, "yürüyen iskelet"). Uçtan uca çalışan ilk sürüm; iş bilgisayarında `http://localhost:5178` adresinde çalışıyor.
+
+İş bilgisayarındaki güncel sürüm **0.6.5**'tir: paket dışa aktarma, LMS bağlantısı ve video üstü kartlar bu sürümde. 0.6.5 kaynağı henüz bu depoda değil. LMS paketlerindeki oynatıcının en güncel, düzeltilmiş hâli **[paket-oynatici/](paket-oynatici/)** klasöründe. Bu hâlde iframe içinde ses ve oynatma sorunu giderildi; video H5P gibi YouTube düğmesiyle başlıyor.
 
 ## Geliştirme
 
